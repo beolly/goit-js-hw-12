@@ -4,10 +4,13 @@ const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 const loadMoreBtn = document.querySelector('.load-more');
 
-const lightbox = new SimpleLightbox('.gallery a');
+const lightbox = new SimpleLightbox('.gallery a', {
+  captionsData: 'alt',
+  captionDelay: 250,
+});
 
 export function createGallery(images) {
-  const murkup = images
+  const markup = images
     .map(
       ({
         webformatURL,
@@ -18,17 +21,16 @@ export function createGallery(images) {
         comments,
         downloads,
       }) => `
-             <li class="gallery-item">
         <a href="${largeImageURL}">
           <img src="${webformatURL}" alt="${tags}" />
-        </a>
         <div class="info">
           <p><b>Likes</b> ${likes}</p>
           <p><b>Views</b> ${views}</p>
           <p><b>Comments</b> ${comments}</p>
           <p><b>Downloads</b> ${downloads}</p>
-        </div>
-      </li>`
+        </div>  
+        </a>
+      `
     )
     .join('');
   gallery.insertAdjacentHTML('beforeend', markup);
@@ -37,12 +39,6 @@ export function createGallery(images) {
 
 export function clearGallery() {
   gallery.innerHTML = '';
-}
-export function hideLoader() {
-  loader.classList.add('is-hidden');
-}
-export function showLoader() {
-  loader.classList.remove('is-hidden');
 }
 
 export function showLoadMoreButton() {
