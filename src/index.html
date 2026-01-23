@@ -8,14 +8,21 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <load src="./partials/header.html" icon-path="img/sprite.svg#logo" />
-
     <main>
+   <form class="form">
+        <input
+          type="text"
+          name="search-text"
+          placeholder="Search images..."
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
   
+      <ul class="gallery"></ul>
+        <button class="load-more is-hidden">Load more</button>
+          <span class="loader is-hidden"></span>
     </main>
-
- 
-
     <script type="module" src="./main.js"></script>
   </body>
 </html>
