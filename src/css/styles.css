@@ -92,6 +92,17 @@ button:hover {
   }
 }
 
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 5px dotted #3b5be0;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  left: 25%;
+  animation: rotation 2s linear infinite;
+}
 
 
 .gallery img {

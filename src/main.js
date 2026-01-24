@@ -1,6 +1,8 @@
 import { getImagesByQuery } from './js/pixabay-api.js';
 import {
   createGallery,
+  hideLoader,
+  showLoader,
   clearGallery,
   showLoadMoreButton,
   hideLoadMoreButton,
@@ -9,7 +11,8 @@ import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 
 const form = document.querySelector('.form');
-const loadMoreBtn = document.querySelector('.load-more');
+const loadMoreBtn = document.querySelector('.load-more'),
+button=document.querySelector('.form button');
 
 let query = '';
 let page = 1;
@@ -18,13 +21,14 @@ const PER_PAGE = 15;
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-
   query = e.target.elements['search-text'].value.trim();
   page = 1;
   totalHits = 0;
   clearGallery();
   hideLoadMoreButton();
   if (query) {
+       showLoader();
+    button.disabled = true;
     await fetchImages();
   } else {
     iziToast.warning({
@@ -45,6 +49,7 @@ async function fetchImages() {
 
  if ( data.hits.length > 0) {
     createGallery(data.hits);
+     button.disabled = false;
     checkEndOfCollection();
     smoothScroll();
   }
@@ -54,12 +59,20 @@ async function fetchImages() {
       message:
         'Sorry, there are no images matching your search query. Please try again!',
     });
+     hideLoader();
+      form.reset();
+      button.disabled = false;
   }
   
   } catch (error) {
     iziToast.error({
       message: 'Something went wrong. Try again later.',
     });
+  } finally {
+     hideLoader();
+      form.reset();
+      button.disabled = false;
+
   } 
 }
 
