@@ -13,11 +13,12 @@ import 'izitoast/dist/css/iziToast.min.css';
 const form = document.querySelector('.form');
 const loadMoreBtn = document.querySelector('.load-more'),
 button=document.querySelector('.form button');
-
-let query = '';
-let page = 1;
-let totalHits = 0;
 const PER_PAGE = 15;
+let query = '',
+page = 1,
+totalHits = 0;
+hideLoadMoreButton();
+hideLoader();
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -39,6 +40,8 @@ form.addEventListener('submit', async e => {
 
 loadMoreBtn.addEventListener('click', async () => {
   page += 1;
+  showLoader();
+  hideLoadMoreButton();
   await fetchImages();
 });
 
@@ -46,6 +49,7 @@ async function fetchImages() {
   try {
     const data = await getImagesByQuery(query, page);
     totalHits = data.totalHits;
+    button.disabled = true;
 
  if ( data.hits.length > 0) {
     createGallery(data.hits);
@@ -60,6 +64,7 @@ async function fetchImages() {
         'Sorry, there are no images matching your search query. Please try again!',
     });
      hideLoader();
+      smoothScroll();
       form.reset();
       button.disabled = false;
   }
@@ -72,7 +77,6 @@ async function fetchImages() {
      hideLoader();
       form.reset();
       button.disabled = false;
-
   } 
 }
 
@@ -92,9 +96,7 @@ function checkEndOfCollection() {
 function smoothScroll() {
   const card = document.querySelector('.photo-card');
   if (!card) return;
-
   const { height } = card.getBoundingClientRect();
-
   window.scrollBy({
     top: height * 2,
     behavior: 'smooth',
